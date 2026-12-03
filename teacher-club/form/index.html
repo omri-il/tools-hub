@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1B1358">
+  <title>מועדון "יותר לחינוך!" | הרשמה להטבות</title>
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../favicon.png">
+  <!--
+    Teacher-Club-TLV wrapper (2026-12-03).
+    Google Apps Script shows "Sorry, unable to open the file at this time" to a browser
+    signed in to several Google accounts. This page shows the same /exec inside a frame.
+    The /exec base is FIXED here on purpose: never read a target address from the query,
+    or this page becomes an open frame for any site. Only the query string is passed on
+    (p, t, fill, admin ...), exactly as it arrived.
+    No sandbox attribute: the app needs its own scripts, popups and top navigation.
+    `credentialless` is the actual fix: a plain frame does NOT help in Chrome, which still sends
+    Google's cookies into it (tested 2026-12-03: same /u/5/ redirect and error). A credentialless
+    frame loads with no cookies, so Google serves it as an anonymous visitor. Safari and Firefox
+    ignore the attribute but already keep Google's cookies out of a frame on another site.
+  -->
+  <style>
+    html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; background: #fff; }
+    iframe { display: block; border: 0; width: 100%; height: 100vh; height: 100dvh; }
+    noscript p { font: 16px/1.5 Arial, sans-serif; padding: 24px; text-align: center; }
+  </style>
+</head>
+<body>
+  <iframe id="app" credentialless title="טופס ההרשמה של מועדון יותר לחינוך" allow="clipboard-write"></iframe>
+  <noscript><p>כדי לפתוח את הטופס צריך להפעיל JavaScript בדפדפן.</p></noscript>
+  <script>
+    (function () {
+      var EXEC = 'https://script.google.com/macros/s/AKfycbzIbB0NEfqgdMk6XLLIQoaC54kH6-pULXJFncrLvxaMPT_dwwg6y3cvTBc5d8MTZsvk/exec';
+      document.getElementById('app').src = EXEC + (location.search || '');
+    })();
+  </script>
+</body>
+</html>
