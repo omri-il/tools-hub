@@ -314,3 +314,26 @@ attribute in `index.html`.
 auto-enables its click tracking. The hardcoded `TRACK_TOOLS` set in go-shortener
 `app.py` is only a boot-time fallback. (This also picked up `password-cards`,
 which the old static set was still missing.)
+
+## Moved from CLAUDE.md (2026-12-05)
+
+```
+  Since commit `09e293d` (2026-11-15) the tool pages randomizer, qr, tinyurl, email-generator and password-cards
+  are on the same business look too.
+  Since 2026-11-18 admin, shortener, qr-dynamic, video-search, utm and extra are on it too; `css/style-dark.css` is unused.
+```
+
+```
+**One screen, no tabs** (2026-11-21,
+Omri approved the mockup; the tabs, calendar, kanban, panels and the 🚀 Facebook-queue button were deleted after 14 days
+of use showed he only writes, sends, and sends versions to 052; the server's Facebook queue and the home PC's skill
+stay): the day card
+```
+
+```
+- Fonts are self-hosted, never from a CDN.
+
+**Done 2026-11-18** (fonts self-hosted in `fonts/` + `css/fonts.css`; every page on the business look; navy favicons;
+card texts fixed in the live config and `hub_seed.py`). Only exception: the email the email-generator writes may
+`@import` a Google font for the teacher's own email (it is the user's product, not our page).
+```

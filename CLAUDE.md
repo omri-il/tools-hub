@@ -11,9 +11,7 @@ Old detail and the full feature logs: `docs/HISTORY.md`.
   (claude-config `design/business-brand.json`): light page, navy `#002045` text and titles, white cards,
   ochre `#FFC250` only as a small "this one" mark (card hover line, favourites line), Rubik titles + Assistant text.
   A category's `accent` colour from the admin no longer paints anything on the hub.
-  Since commit `09e293d` (2026-11-15) the tool pages randomizer, qr, tinyurl, email-generator and password-cards
-  are on the same business look too.
-  Since 2026-11-18 admin, shortener, qr-dynamic, video-search, utm and extra are on it too; `css/style-dark.css` is unused.
+  Every tool page is on the same business look; `css/style-dark.css` is unused.
 
 ## How the hub works
 
@@ -87,10 +85,8 @@ folders and backends, so it has no visibility column (it disagreed with live con
 (art from claude-config `scripts/favicon/make_favicons.py`, row `teacherclub`). Do not delete it, the live app links to it.
 
 **`whatsapp/` in short:** the API is content-machine's `bot/wa_web.py` (systemd `content-machine-wa-web`), which checks
-`X-Session` with go-shortener; posts live in the Google Sheet "פוסטים לוואטסאפ". **One screen, no tabs** (2026-11-21,
-Omri approved the mockup; the tabs, calendar, kanban, panels and the 🚀 Facebook-queue button were deleted after 14 days
-of use showed he only writes, sends, and sends versions to 052; the server's Facebook queue and the home PC's skill
-stay): the day card for T (today if a posting day, else the next
+`X-Session` with go-shortener; posts live in the Google Sheet "פוסטים לוואטסאפ". **One screen, no tabs** (2026-11-21, Omri approved the mockup; the server's Facebook queue
+and the home PC's skill stay): the day card for T (today if a posting day, else the next
 one: its post done, or one candidate at a time: his draft, a system draft, an idea), "לכתוב פוסט משלי", and the week
 list (`/state` `weeks` + `archive`, more weeks by `weeks` / `back`). The gear swaps in the settings. The status line
 shows only a problem (a gateway down, events not read, Shabbat quiet hours now). Kept as they were: the editor with
@@ -144,11 +140,8 @@ The admin `#statsPanel` is **hidden since 2026-07-19** (Omri's request): `hidden
 - "Gemini Notebook", never "NotebookLM".
 - Favicons of business tools: navy `#002045` background with a white or ochre glyph; tools differ by the glyph's shape,
   not by colour. claude-config `scripts/favicon/make_favicons.py` rows match this (2026-11-18).
-- Fonts are self-hosted, never from a CDN.
-
-**Done 2026-11-18** (fonts self-hosted in `fonts/` + `css/fonts.css`; every page on the business look; navy favicons;
-card texts fixed in the live config and `hub_seed.py`). Only exception: the email the email-generator writes may
-`@import` a Google font for the teacher's own email (it is the user's product, not our page).
+- Fonts are self-hosted, never from a CDN (`fonts/` + `css/fonts.css`). Only exception: the email the email-generator
+  writes may `@import` a Google font for the teacher's own email (it is the user's product, not our page).
 
 **`email-generator/` (Apps Script it generates)**
 - Tracked links use the pasted `WEBAPP_URL` (must end in `/exec`), fallback `ScriptApp.getService().getUrl()`; otherwise the raw link, untracked.
