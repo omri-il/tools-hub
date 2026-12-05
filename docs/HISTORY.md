@@ -49,7 +49,7 @@ click tracking (the go-shortener `TRACK_TOOLS` two-places sync is retired).
 There is **one link only**: `tools.omri-iram.co.il`. No separate private URL. Private tools live on the *same* page but are hidden until **admin mode** is unlocked.
 
 **Admin unlock (client-side, same-origin, shared across all tool pages):**
-- Trigger: **triple-click the "OI" brand logo** (on the hub) or the **"הכלים של עומרי אירם" kicker** (on a tool page) within ~1.2s → PIN prompt → code **`9464`** → sets `localStorage['omri_admin']='1'` → `document.body.classList.add('admin')`. A "🔓 מצב אדמין · יציאה" chip lets you exit.
+- Trigger: **triple-click the "OI" brand logo** (on the hub) or the **"הכלים של עומרי אירם" kicker** (on a tool page) within ~1.2s → PIN prompt → code (APP_PIN in go-shortener `.env`, since 2026-12-05) → sets `localStorage['omri_admin']='1'` → `document.body.classList.add('admin')`. A "🔓 מצב אדמין · יציאה" chip lets you exit.
 - This is **obscurity, not security** (the flag is client-side). It only controls *visibility*. Truly sensitive tools are protected at their own endpoints — by **Google sign-in** (shortener, qr, utm, extra, video-search — see below) or by **Tailscale-only** network gating (DaVinci control, video downloader).
 
 ##### Admin auth — Google sign-in (shortener · qr · utm · extra · video-search · whatsapp)
@@ -60,7 +60,7 @@ The private tools log in with **"התחבר עם Google"** (only **hello@omri-ir
 - The token is sent as the **`X-Session`** header on every API call. Because **go-shortener** and **extra-bridge** sign/verify with the **same** `TOTP_SECRET`, one token is **cross-valid** on both — log in once, authed on all five pages for 30 days. **The Google OAuth flow lives only in go-shortener; extra-bridge is unchanged** (it just keeps verifying `X-Session`).
 - **TOTP is now break-glass only:** `POST /api/auth` (go-shortener) / `/api/extra/auth` (extra-bridge) `{code}` (Google Authenticator entry "Omri Admin Tools") still mints the same token from any HTTP client if Google is ever unavailable — **no UI exposes it**. The old static passwords (`ADMIN_PASSWORD`, `EXTRA_BRIDGE_PASSWORD` via `X-Admin-Password`) remain a deeper fallback.
 - **Setup + env** (`GOOGLE_OAUTH_CLIENT_ID/SECRET`, `ADMIN_EMAIL`, `FLASK_SECRET`, and the GCP redirect URI `https://go.omri-iram.co.il/api/auth/google/callback`) live in **go-shortener/CLAUDE.md → "Google sign-in setup"**. This is a **Web** OAuth client shared with Thank-you-letter / forms-to-mailerlite.
-- Note the `omri_admin` visibility flag (triple-click + PIN `9464`, below) is **separate** — it only reveals the admin *cards/features*; the Google `omri_session` token is what actually authorizes the API calls.
+- Note the `omri_admin` visibility flag (triple-click + PIN, below) is **separate** — it only reveals the admin *cards/features*; the Google `omri_session` token is what actually authorizes the API calls.
 
 
 ### `whatsapp/` one screen (2026-11-21)

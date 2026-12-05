@@ -54,6 +54,7 @@
     .stats-table .spark { stroke: #002045; fill: none; stroke-width: 1.5; }
     .stats-table tbody tr:hover { background: #F0F3FF; }
   </style>
+  <script src="js/admin-pin.js"></script>
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
@@ -250,9 +251,8 @@
     // Client-side obscurity only; the private tools themselves are protected at their own endpoints,
     // and admin/hidden cards are stripped server-side for anyone without a valid omri_session token.
     (function () {
-      var KEY = 'omri_admin', CODE = '9464';
+      var KEY = 'omri_admin';  // PIN checked by go-shortener (APP_PIN in its .env)
       function lsGet(k){ try { return localStorage.getItem(k); } catch (_) { return null; } }
-      function lsSet(k, v){ try { localStorage.setItem(k, v); } catch (_) {} }
       function lsDel(k){ try { localStorage.removeItem(k); } catch (_) {} }
       if (lsGet(KEY) === '1') document.body.classList.add('admin');
       var mark = document.querySelector('.brand-mark');
@@ -263,9 +263,7 @@
           if (clicks >= 3) {
             clicks = 0;
             if (document.body.classList.contains('admin')) return;
-            var c = prompt('קוד אדמין:');
-            if (c === CODE) { lsSet(KEY, '1'); document.body.classList.add('admin'); location.reload(); }
-            else if (c !== null) { alert('קוד שגוי'); }
+            adminPinAsk(function () { document.body.classList.add('admin'); location.reload(); });
           }
         });
       }

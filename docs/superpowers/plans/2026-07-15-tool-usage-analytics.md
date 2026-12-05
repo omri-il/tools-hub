@@ -830,7 +830,7 @@ Expected: push succeeds; GitHub Pages serves the new `index.html` within ~1 min.
 - [ ] **Step 4: Verify live end-to-end (manual, in a browser)**
 
 1. Open `https://tools.omri-iram.co.il`, click a couple of tool cards.
-2. Return to the hub, triple-click the **OI** logo → enter PIN `9464` → admin mode.
+2. Return to the hub, triple-click the **OI** logo → enter the admin PIN (APP_PIN in go-shortener `.env`) → admin mode.
 3. Confirm the **📊 סטטיסטיקה** panel shows a ranked table with your clicks; your own clicks appear under **שלי** only if you're signed in with Google (`omri_session` present) — otherwise they count as visitors, which is expected.
 4. (Optional) sign in with Google via any admin tool, click a card, refresh the hub → that click now appears under **שלי**.
 

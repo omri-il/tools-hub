@@ -39,7 +39,7 @@ Old detail and the full feature logs: `docs/HISTORY.md`.
 
 - One link only: `tools.omri-iram.co.il`. Private tools sit on the same page, hidden until admin mode.
 - **Admin mode (visibility only):** triple-click the "OI" logo (hub) or the "הכלים של עומרי אירם" kicker (tool page)
-  within ~1.2 s → PIN `9464` → `localStorage['omri_admin']='1'` → `body.admin`. A "🔓 מצב אדמין · יציאה" chip exits.
+  within ~1.2 s → PIN (APP_PIN in go-shortener `.env`, checked by `POST /api/admin-pin` via `js/admin-pin.js`; never write it in this repo) → `localStorage['omri_admin']='1'` → `body.admin`. A "🔓 מצב אדמין · יציאה" chip exits.
   This is obscurity, not security.
 - **Admin cards need Google sign-in too:** admin/hidden cards only arrive from the backend with a valid `omri_session`.
   An expired token = fewer cards; sign in again through any admin tool.
