@@ -90,6 +90,7 @@
     #dynList input[type=text]{border-color:var(--line-strong)!important;border-radius:12px!important;font-family:'Assistant',sans-serif}
     #dynList input[type=text]:focus{border-color:var(--navy)!important}
   </style>
+  <script src="../js/admin-pin.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -309,9 +310,7 @@
       const k=document.querySelector('.kicker'); if(!k) return;
       let c=0,t=null;
       k.addEventListener('click',()=>{ c++; clearTimeout(t); t=setTimeout(()=>c=0,1200);
-        if(c>=3){ c=0; if(isAdmin())return; const v=prompt('קוד אדמין:');
-          if(v==='9464'){ try{localStorage.setItem('omri_admin','1');}catch(_){} location.reload(); }
-          else if(v!==null){ alert('קוד שגוי'); } }
+        if(c>=3){ c=0; if(isAdmin())return; adminPinAsk(()=>location.reload()); }
       });
     })();
 
